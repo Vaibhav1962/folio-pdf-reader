@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-ui="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio</title>
+<meta name="claude:search" content="A full-screen PDF reader that opens PDFs from your own computer in tabs, like a desktop document viewer. Read in continuous scroll, single page or a two-page book spread, with light, dark, sepia and night themes, search, page thumbnails, the outline, highlights with notes and a presentation mode with a laser pointer. Files stay in the browser and reopen at the last page read.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="vendor/pdf_viewer.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-side" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="8" rx="1"/><rect x="6.5" y="13.5" width="11" height="8" rx="1"/></symbol>
+    <symbol id="i-single" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="1.2"/><path d="M9 8h6M9 11h6M9 14h4"/></symbol>
+    <symbol id="i-spread" viewBox="0 0 24 24"><path d="M12 6.5c-2.5-1.6-5.5-2-8.5-1.5v13.5c3-.5 6-.1 8.5 1.5 2.5-1.6 5.5-2 8.5-1.5V5c-3-.5-6-.1-8.5 1.5zM12 6.5V20"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z"/><path d="M4 21h16"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+    <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><circle cx="15.5" cy="9" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3.5 7V5.5a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M5.5 15.5h-1a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.5h14v10l-5 5H5z"/><path d="M14 19.5v-5h5M8.5 9h7M8.5 12h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6.5 10.5h1M10.5 10.5h1M14.5 10.5h1M8 14h8"/></symbol>
+    <symbol id="i-hidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M9 14.5l3-3 3 3"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <header id="top">
+    <div id="tabbar">
+      <button class="ib" id="b-side" title="Side panel (S)" aria-label="Side panel"><svg><use href="#i-side"/></svg></button>
+      <div id="tabs" role="tablist" aria-label="Open PDFs"></div>
+      <button class="ib" id="b-new" title="Open PDF (O)" aria-label="Open PDF"><svg><use href="#i-plus"/></svg></button>
+      <div class="grow"></div>
+      <button class="pill" id="b-install" hidden><svg><use href="#i-install"/></svg><span>Install app</span></button>
+      <button class="ib" id="b-help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg><use href="#i-key"/></svg></button>
+    </div>
+    <div id="toolbar">
+      <div class="grp">
+        <button class="ib" id="b-prev" title="Previous page (←)" aria-label="Previous page"><svg><use href="#i-left"/></svg></button>
+        <label class="pg"><input id="pagein" inputmode="numeric" autocomplete="off" aria-label="Page number" value="1"><span id="pagetot">/ 0</span></label>
+        <button class="ib" id="b-next" title="Next page (→)" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
+      </div>
+      <div class="grp">
+        <button class="ib" id="b-zout" title="Zoom out (−)" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+        <select id="zoomsel" aria-label="Zoom">
+          <option value="page-width">Fit width</option>
+          <option value="page-fit">Fit page</option>
+          <option value="auto">Automatic</option>
+          <option value="0.5">50%</option>
+          <option value="0.75">75%</option>
+          <option value="1">100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+          <option value="3">300%</option>
+          <option value="4">400%</option>
+          <option value="custom" id="zoomcustom" hidden>100%</option>
+        </select>
+        <button class="ib" id="b-zin" title="Zoom in (+)" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="grp">
+        <button class="ib" id="b-layout" title="Layout (L)" aria-label="Layout" aria-haspopup="menu"><svg><use href="#i-scroll"/></svg></button>
+        <button class="ib" id="b-theme" title="Reading theme (T)" aria-label="Reading theme" aria-haspopup="menu"><svg><use href="#i-sun"/></svg></button>
+        <button class="ib" id="b-pen" title="Highlighter (H)" aria-label="Highlighter" aria-haspopup="menu"><svg><use href="#i-pen"/></svg><i class="chip" id="penchip"></i></button>
+      </div>
+      <div class="grow"></div>
+      <div class="grp">
+        <button class="ib" id="b-find" title="Search (Ctrl+F)" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+        <button class="ib" id="b-present" title="Presentation mode (P)" aria-label="Presentation mode"><svg><use href="#i-present"/></svg></button>
+        <button class="ib" id="b-bars" title="Hide top bars (B)" aria-label="Hide top bars"><svg><use href="#i-hidebar"/></svg></button>
+        <button class="ib" id="b-focus" title="Focus mode, full screen (F)" aria-label="Focus mode"><svg><use href="#i-full"/></svg></button>
+        <button class="ib" id="b-more" title="More" aria-label="More" aria-haspopup="menu"><svg><use href="#i-more"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="main">
+    <aside id="side" aria-label="Side panel">
+      <div class="seg" role="tablist">
+        <button data-panel="thumbs" class="on">Pages</button>
+        <button data-panel="outline">Outline</button>
+        <button data-panel="notes">Notes <b id="notecount"></b></button>
+      </div>
+      <div id="p-thumbs" class="panel"></div>
+      <div id="p-outline" class="panel" hidden></div>
+      <div id="p-notes" class="panel" hidden></div>
+    </aside>
+
+    <main id="stage">
+      <section id="home">
+        <div id="hero">
+          <div id="drop">
+            <svg class="art" viewBox="0 0 360 240" aria-hidden="true">
+              <ellipse cx="180" cy="214" rx="132" ry="11" class="sh"/>
+              <g transform="rotate(-9 120 120)"><rect x="70" y="40" width="112" height="150" rx="6" class="pg1"/><path d="M86 66h70M86 80h80M86 94h62M86 108h76" class="ln"/></g>
+              <g transform="rotate(7 240 120)"><rect x="178" y="40" width="112" height="150" rx="6" class="pg1"/><path d="M194 66h70M194 80h80M194 94h60" class="ln"/><rect x="194" y="112" width="80" height="44" rx="3" class="blk"/></g>
+              <rect x="122" y="28" width="116" height="160" rx="6" class="pg0"/>
+              <rect x="138" y="56" width="58" height="12" rx="3" class="hl"/>
+              <path d="M138 62h84M138 80h72M138 96h84M138 112h60M138 128h80M138 144h70" class="ln"/>
+              <text x="138" y="48" class="tt">PDF</text>
+            </svg>
+            <h1>Drop PDFs anywhere to read</h1>
+            <p>Each one opens in its own tab. Files stay on this device and are never uploaded.</p>
+            <div class="row">
+              <button class="cta" id="b-open"><svg><use href="#i-open"/></svg>Open PDF</button>
+              <span class="hint">or press <kbd>O</kbd></span>
+            </div>
+          </div>
+        </div>
+        <div id="recentwrap" hidden>
+          <div class="rhead"><h2>Pick up where you left off</h2><button class="link" id="b-clear">Clear list</button></div>
+          <div id="recent"></div>
+        </div>
+      </section>
+      <div id="findbar" hidden>
+        <svg class="fi"><use href="#i-search"/></svg>
+        <input id="findin" type="search" placeholder="Find in document" aria-label="Find in document" autocomplete="off">
+        <span id="findcount"></span>
+        <button class="ib sm" id="b-fprev" title="Previous match (Shift+Enter)" aria-label="Previous match"><svg><use href="#i-up"/></svg></button>
+        <button class="ib sm" id="b-fnext" title="Next match (Enter)" aria-label="Next match"><svg><use href="#i-down"/></svg></button>
+        <label class="chk"><input type="checkbox" id="findcase">Aa</label>
+        <button class="ib sm" id="b-fclose" title="Close (Esc)" aria-label="Close search"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div id="progress" aria-hidden="true"><i></i></div>
+      <div id="status" aria-live="polite"></div>
+      <div id="laser" aria-hidden="true"></div>
+    </main>
+  </div>
+</div>
+
+<div id="edge" aria-hidden="true"></div>
+<div id="menu" class="pop" role="menu" hidden></div>
+
+<div id="selbar" class="pop" hidden>
+  <button class="sw" data-c="yellow" aria-label="Yellow highlight"></button>
+  <button class="sw" data-c="green" aria-label="Green highlight"></button>
+  <button class="sw" data-c="blue" aria-label="Blue highlight"></button>
+  <button class="sw" data-c="pink" aria-label="Pink highlight"></button>
+  <span class="sep"></span>
+  <button class="tx" id="s-note"><svg><use href="#i-note"/></svg>Note</button>
+  <button class="tx" id="s-copy"><svg><use href="#i-copy"/></svg>Copy</button>
+</div>
+
+<div id="annpop" class="pop" hidden>
+  <div class="row">
+    <button class="sw" data-c="yellow" aria-label="Yellow"></button>
+    <button class="sw" data-c="green" aria-label="Green"></button>
+    <button class="sw" data-c="blue" aria-label="Blue"></button>
+    <button class="sw" data-c="pink" aria-label="Pink"></button>
+    <div class="grow"></div>
+    <button class="ib sm" id="a-del" title="Delete highlight" aria-label="Delete highlight"><svg><use href="#i-trash"/></svg></button>
+  </div>
+  <textarea id="a-note" rows="3" placeholder="Add a note"></textarea>
+  <div class="row end"><button class="pill" id="a-done">Done</button></div>
+</div>
+
+<div id="help" class="modal" hidden>
+  <div class="card" role="dialog" aria-label="Keyboard shortcuts">
+    <div class="mh"><h2>Keyboard shortcuts</h2><button class="ib" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+    <div id="keys"></div>
+  </div>
+</div>
+
+<div id="pwd" class="modal" hidden>
+  <form class="card" id="pwdform">
+    <div class="mh"><h2>This PDF is locked</h2></div>
+    <p id="pwdmsg">Type the PDF's password to open it.</p>
+    <input id="pwdin" type="password" autocomplete="off" aria-label="PDF password">
+    <div class="row end"><button type="button" class="pill ghost" id="pwdcancel">Cancel</button><button class="pill" type="submit">Open</button></div>
+  </form>
+</div>
+
+<div id="dropov" hidden><div>Drop to open</div></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf_viewer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

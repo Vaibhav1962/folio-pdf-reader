@@ -1,0 +1,35 @@
+# dependencies and build output
+node_modules/
+dist/
+out/
+*.exe
+*.zip
+*.7z
+*.asar
+
+# logs and OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors
+.vscode/
+.idea/
+
+# secrets: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.spc
+*.jks
+*.keystore
+*.secret
+*.token
+credentials*.json

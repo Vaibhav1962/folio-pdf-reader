@@ -1,0 +1,23 @@
+{
+  "name": "folio-pdf-reader",
+  "productName": "Folio",
+  "version": "1.0.0",
+  "description": "Folio: a full-screen PDF reader with tabs, themes, search, highlights and notes. Runs as a Windows desktop app or in the browser.",
+  "main": "main.js",
+  "author": "Vaibhav Singh",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^39.8.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vaibhav1962/folio-pdf-reader.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "node scripts/pack.js",
+    "dist:win": "node scripts/pack.js && makensis installer/folio.nsi"
+  }
+}
